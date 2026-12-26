@@ -1,0 +1,15 @@
+{
+  "name": "breach-radar",
+  "version": "2.0.0",
+  "description": "Vigía v2.0 — Observatorio local en español de ciberataques recientes, vulnerabilidades CVE (NVD, INCIBE-CERT España, CISA KEV + EPSS) y brechas de datos (HIBP + k-Anonymity SHA-1), sin dependencias externas.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "sync": "node src/cli-sync.js",
+    "lint:syntax": "node scripts/check-syntax.js",
+    "test": "node scripts/run-tests.js"
+  }
+}
