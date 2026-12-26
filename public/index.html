@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vigía — Observatorio de Brechas y Ciberataques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="masthead">
+    <div class="masthead-inner">
+        <a href="#ciberataques" class="brand" id="brandLink" aria-label="Vigía, inicio">
+            <svg class="brand-emblem" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M14 2.5L4.5 6.8V13.4C4.5 19.3 8.5 24.4 14 25.8C19.5 24.4 23.5 19.3 23.5 13.4V6.8L14 2.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="14" cy="13.5" r="3.1" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M14 7.5V10.4M14 16.6V19.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <div class="brand-text">
+                <span class="brand-name">Vigía</span>
+                <span class="brand-tagline">Observatorio de brechas y ciberataques</span>
+            </div>
+        </a>
+
+        <nav class="primary-nav" id="primaryNav" aria-label="Secciones principales">
+            <button class="nav-tab active" data-view="radar">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="4"/></svg>
+                <span>Ciberataques</span>
+            </button>
+            <button class="nav-tab" data-view="cves">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>Vulnerabilidades (CVE)</span>
+            </button>
+            <button class="nav-tab" data-view="breaches">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>Brechas</span>
+            </button>
+            <button class="nav-tab" data-view="plan">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.8 12.2 9.7-9.7M16.5 6.5l3 3M13.5 9.5l3 3"/></svg>
+                <span>Mi plan</span>
+            </button>
+            <button class="nav-tab" data-view="exports">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                <span>Informes</span>
+            </button>
+            <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        </nav>
+
+        <div class="masthead-actions">
+            <button id="syncBtn" class="icon-btn" type="button" title="Actualizar fuentes públicas">
+                <svg class="spin-target" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                <span class="hide-sm">Actualizar</span>
+            </button>
+            <button id="themeBtn" class="icon-btn" type="button" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar tema">
+                <svg id="themeIconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+                <svg id="themeIconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <button id="printBtn" class="icon-btn hide-sm" type="button" title="Imprimir o guardar en PDF">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span>PDF</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="shell">
+    <section class="intro-band">
+        <div class="intro-copy">
+            <h1 id="viewTitle">Ciberataques recientes</h1>
+            <p id="viewSubtitle">Ranking global de países más atacados, vectores de amenaza y filtros por tipo (ransomware, phishing activo, botnets/C2, avisos INCIBE), país y mes.</p>
+        </div>
+        <div class="sync-stamp" id="syncStatus">Conectando con fuentes locales…</div>
+    </section>
+
+    <section class="ledger" aria-label="Resumen de indicadores">
+        <div class="ledger-cell">
+            <span class="ledger-label">Brechas (2025–2026)</span>
+            <strong class="ledger-value" id="kpiBreaches">—</strong>
+            <span class="ledger-note" id="kpiMustChange">—</span>
+        </div>
+        <div class="ledger-cell">
+            <span class="ledger-label">Ransomware (mes)</span>
+            <strong class="ledger-value" id="kpiRwGlobal">—</strong>
+            <span class="ledger-note" id="kpiRwEs">—</span>
+        </div>
+        <div class="ledger-cell">
+            <span class="ledger-label">Phishing y botnets</span>
+            <strong class="ledger-value" id="kpiPhish">—</strong>
+            <span class="ledger-note" id="kpiFeodo">—</span>
+        </div>
+        <div class="ledger-cell">
+            <span class="ledger-label">CVEs recientes (NVD)</span>
+            <strong class="ledger-value" id="kpiNvd">—</strong>
+            <span class="ledger-note" id="kpiNvdUnpatched">—</span>
+        </div>
+        <div class="ledger-cell">
+            <span class="ledger-label">Explotadas (KEV)</span>
+            <strong class="ledger-value" id="kpiKev">—</strong>
+            <span class="ledger-note" id="kpiKevNoPatch">—</span>
+        </div>
+    </section>
+
+    <!-- VISTA 1: BRECHAS -->
+    <section id="view-breaches" class="view">
+        <div class="toolbar">
+            <div class="search-field">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="breachSearch" type="search" placeholder="Buscar empresa, dominio o dato (ej. LinkedIn, contraseñas, teléfono)">
+            </div>
+            <select id="breachCountrySelect" class="select-input" aria-label="Filtrar brechas por país">
+                <option value="ALL">Todos los países</option>
+                <option value="ES">España</option>
+                <option value="INTL">Internacional</option>
+                <option value="US">Estados Unidos</option>
+                <option value="FR">Francia</option>
+                <option value="DE">Alemania</option>
+                <option value="GB">Reino Unido</option>
+                <option value="IT">Italia</option>
+                <option value="PT">Portugal</option>
+                <option value="MX">México</option>
+                <option value="AR">Argentina</option>
+                <option value="BR">Brasil</option>
+                <option value="CO">Colombia</option>
+                <option value="CL">Chile</option>
+                <option value="CA">Canadá</option>
+                <option value="JP">Japón</option>
+                <option value="AU">Australia</option>
+                <option value="NL">Países Bajos</option>
+                <option value="PL">Polonia</option>
+                <option value="CH">Suiza</option>
+            </select>
+            <select id="breachPeriodSelect" class="select-input" aria-label="Filtrar brechas por antigüedad">
+                <option value="2025" selected>Recientes (2025–2026)</option>
+                <option value="2026">Solo 2026</option>
+                <option value="2024">Últimos 3 años (2024–2026)</option>
+                <option value="ALL">Histórico completo (desde 2007)</option>
+            </select>
+            <div class="segmented" id="severityChips" role="group" aria-label="Filtrar por gravedad">
+                <button class="seg-btn active" data-sev="">Todas</button>
+                <button class="seg-btn" data-sev="CRITICAL">Crítica</button>
+                <button class="seg-btn" data-sev="HIGH">Alta</button>
+                <button class="seg-btn" data-sev="MODERATE">Moderada</button>
+                <button class="seg-btn" data-sev="LOW">Leve</button>
+            </div>
+            <label class="toggle-check">
+                <input id="mustChangeFilter" type="checkbox">
+                <span>Cambiar clave</span>
+            </label>
+        </div>
+
+        <div id="breachCountryBridge" class="country-bridge surface" style="display:none;"></div>
+
+        <div class="list-meta-bar">
+            <span id="breachCount" class="mono-meta"></span>
+            <span class="hint-text">Haz clic en cualquier fila para abrir el expediente completo</span>
+        </div>
+
+        <div class="dossier">
+            <div class="dossier-head" aria-hidden="true">
+                <span>Gravedad</span>
+                <span>Servicio y dominio</span>
+                <span>Fecha</span>
+                <span>Cuentas</span>
+                <span>Datos expuestos</span>
+                <span>Acciones</span>
+            </div>
+            <div id="breachList" class="dossier-body"></div>
+        </div>
+
+        <div class="pager">
+            <button id="prevPageBtn" class="btn btn-outline">Anterior</button>
+            <span id="pageInfo" class="mono-meta"></span>
+            <button id="nextPageBtn" class="btn btn-outline">Siguiente</button>
+        </div>
+    </section>
+
+    <!-- VISTA 2: MI PLAN DE CLAVES -->
+    <section id="view-plan" class="view">
+        <div class="plan-top-grid">
+            <div class="surface">
+                <h2 class="section-heading">Servicios donde tienes cuenta</h2>
+                <p class="section-lead">Elige plataformas habituales o escribe cualquier empresa o dominio. Tu selección se guarda únicamente en este navegador.</p>
+                <div class="field-row">
+                    <input id="customServiceInput" type="text" placeholder="Ej. spotify.com, movistar, adobe, bbva…">
+                    <button id="addCustomServiceBtn" class="btn btn-primary">Añadir</button>
+                </div>
+                <div id="popularChips" class="chip-cloud"></div>
+
+                <div class="selected-header">
+                    <span class="micro-label">Seleccionados (<span id="selectedCount">0</span>)</span>
+                    <button id="clearServicesBtn" class="link-btn" type="button">Vaciar lista</button>
+                </div>
+                <div id="selectedServicesList" class="chip-cloud"></div>
+
+                <div class="action-bar">
+                    <button id="generatePlanBtn" class="btn btn-primary">Actualizar plan priorizado</button>
+                </div>
+            </div>
+
+            <div class="surface">
+                <h2 class="section-heading">Comprobador privado de contraseñas</h2>
+                <p class="section-lead">Cálculo SHA-1 en local dentro de tu navegador (<em>k-Anonymity</em>). Solo se envían los 5 primeros caracteres hexadecimales para consultar coincidencias sin exponer nunca tu clave.</p>
+                <div class="field-row">
+                    <input id="pwCheckInput" type="password" autocomplete="off" placeholder="Escribe la contraseña a comprobar">
+                    <button id="pwCheckBtn" class="btn btn-primary">Comprobar</button>
+                </div>
+                <div id="pwCheckResult" class="pw-feedback" aria-live="polite">
+                    Introduce una contraseña para verificar si aparece en filtraciones públicas.
+                </div>
+            </div>
+        </div>
+
+        <div id="planResults" class="plan-stack"></div>
+    </section>
+
+    <!-- VISTA 3: CIBERATAQUES RECIENTES (FILTRABLE POR TIPO Y PAÍS) -->
+    <section id="view-radar" class="view active">
+        <div class="stats-deck">
+            <div class="surface">
+                <div class="surface-head">
+                    <h2 class="section-heading">Ranking de países más atacados</h2>
+                    <div class="head-actions">
+                        <span class="mono-meta" id="countryRankingMeta">—</span>
+                        <button id="clearCountryRankBtn" type="button" class="link-btn" style="display:none;">Ver todos los países</button>
+                    </div>
+                </div>
+                <div id="countryRankingList" class="rank-list" role="list"></div>
+            </div>
+
+            <div class="surface">
+                <div class="surface-head">
+                    <h2 class="section-heading">Vectores de amenaza activos</h2>
+                    <span class="mono-meta">Fuentes abiertas</span>
+                </div>
+                <div id="threatVectorList" class="vector-list"></div>
+            </div>
+        </div>
+
+        <p class="method-footnote">
+            <strong>Metodología transparente:</strong> a diferencia de paneles basados en telemetría privada de antivirus, este ranking y desglose por vectores se calculan en tiempo real a partir de fuentes públicas abiertas (Ransomware.live, OpenPhish, Feodo Tracker, NVD, CISA KEV e INCIBE-CERT). Haz clic en cualquier país o vector para filtrar al instante.
+        </p>
+
+        <div class="surface trend-card">
+            <div class="surface-head">
+                <h2 class="section-heading">Evolución diaria de ataques de ransomware</h2>
+                <span class="mono-meta" id="trendChartMeta">Últimos 30 días</span>
+            </div>
+            <canvas id="dailyTrendChart" width="1120" height="190"></canvas>
+        </div>
+
+        <div class="charts-row">
+            <div class="surface">
+                <div class="surface-head">
+                    <h2 class="section-heading">Sectores más afectados</h2>
+                    <span class="mono-meta" id="sectorsChartMeta">Mes actual</span>
+                </div>
+                <canvas id="sectorsChart" width="560" height="220"></canvas>
+            </div>
+            <div class="surface">
+                <div class="surface-head">
+                    <h2 class="section-heading">Grupos de ransomware más activos</h2>
+                    <span class="mono-meta" id="groupsChartMeta">Mes actual</span>
+                </div>
+                <canvas id="groupsChart" width="560" height="220"></canvas>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <div class="segmented" id="attackTypeChips" role="group" aria-label="Filtrar por tipo de ataque">
+                <button class="seg-btn active" data-type="ransomware">Ransomware</button>
+                <button class="seg-btn" data-type="all">Todos los tipos</button>
+                <button class="seg-btn" data-type="phishing">Phishing activo</button>
+                <button class="seg-btn" data-type="botnet">Botnets / C2</button>
+                <button class="seg-btn" data-type="incibe">Avisos INCIBE</button>
+            </div>
+
+            <select id="radarCountrySelect" class="select-input" aria-label="Filtrar ataques por país">
+                <option value="ALL">Todos los países</option>
+            </select>
+
+            <input id="radarMonthInput" type="month" class="select-input" aria-label="Mes de ransomware" title="Filtrar ransomware por mes (también aplicable al país seleccionado)">
+            <button id="clearRadarMonthBtn" type="button" class="btn btn-outline btn-sm" style="display:none;">Todo el histórico</button>
+        </div>
+
+        <div class="toolbar">
+            <div class="search-field">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="radarSearch" type="search" placeholder="Filtrar organización, grupo, marca, IP o sector">
+            </div>
+            <span id="radarCount" class="mono-meta"></span>
+        </div>
+
+        <div id="radarNote" class="note-banner" style="display:none;"></div>
+
+        <div class="table-frame">
+            <table id="radarTable" class="data-table">
+                <thead><tr id="radarThead"></tr></thead>
+                <tbody id="radarTbody"></tbody>
+            </table>
+        </div>
+
+        <div class="pager" id="radarPager">
+            <button id="radarPrevBtn" class="btn btn-outline">Anterior</button>
+            <span id="radarPageInfo" class="mono-meta"></span>
+            <button id="radarNextBtn" class="btn btn-outline">Siguiente</button>
+        </div>
+    </section>
+
+    <!-- VISTA 4: VULNERABILIDADES (CVE Y SIN PARCHE) -->
+    <section id="view-cves" class="view">
+        <div class="subtabs" id="cveSubtabs" role="tablist">
+            <button class="subtab active" data-ctab="nvd" role="tab">Recién descubiertas (NVD últimos 7 días)</button>
+            <button class="subtab" data-ctab="incibe-vulns" role="tab">INCIBE-CERT España <span id="incibeVulnBadge" class="subtab-count"></span></button>
+            <button class="subtab" data-ctab="kev" role="tab">Explotadas activamente (CISA KEV — completo)</button>
+        </div>
+
+        <!-- NVD -->
+        <div id="ctab-nvd" class="tab-panel active">
+            <div class="note-banner">
+                <strong>Qué significa “Sin parche confirmado”:</strong> se marca así cuando la ficha oficial de NVD no incluye ninguna referencia etiquetada como <em>Patch</em>. Puede existir ya una actualización en la web del fabricante pendiente de etiquetar.
+            </div>
+            <div class="toolbar">
+                <div class="search-field">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input id="nvdSearch" type="search" placeholder="Buscar CVE, CWE o palabra clave">
+                </div>
+                <select id="nvdPatchSelect" class="select-input" aria-label="Filtrar por estado de parche">
+                    <option value="ALL">Cualquier estado de parche</option>
+                    <option value="UNPATCHED">Sin parche confirmado</option>
+                    <option value="ANALYZING">En análisis sin parche</option>
+                    <option value="PATCHED">Parche disponible</option>
+                </select>
+                <select id="nvdSevSelect" class="select-input" aria-label="Filtrar por gravedad CVSS">
+                    <option value="">Cualquier gravedad</option>
+                    <option value="CRITICAL">Crítica (9.0–10)</option>
+                    <option value="HIGH">Alta (7.0–8.9)</option>
+                    <option value="MODERATE">Moderada (4.0–6.9)</option>
+                    <option value="LOW">Leve (0.1–3.9)</option>
+                    <option value="UNKNOWN">Sin puntuar</option>
+                </select>
+                <label class="toggle-check">
+                    <input id="nvdExploitOnly" type="checkbox">
+                    <span>Con exploit / en KEV</span>
+                </label>
+            </div>
+            <div class="list-meta-bar">
+                <span id="nvdCount" class="mono-meta"></span>
+                <span class="hint-text">Haz clic en cualquier CVE para leer la nota completa y referencias</span>
+            </div>
+            <div class="dossier">
+                <div class="dossier-head cve-head" aria-hidden="true">
+                    <span>Gravedad</span>
+                    <span>Identificador CVE</span>
+                    <span>Publicado</span>
+                    <span>CVSS</span>
+                    <span>Estado de parche</span>
+                    <span>Enlace</span>
+                </div>
+                <div id="nvdList" class="dossier-body"></div>
+            </div>
+            <div class="pager">
+                <button id="nvdPrevBtn" class="btn btn-outline">Anterior</button>
+                <span id="nvdPageInfo" class="mono-meta"></span>
+                <button id="nvdNextBtn" class="btn btn-outline">Siguiente</button>
+            </div>
+        </div>
+
+        <!-- INCIBE-CERT ESPAÑA -->
+        <div id="ctab-incibe-vulns" class="tab-panel">
+            <div class="note-banner">
+                <strong>Catálogo oficial de España:</strong> el canal RSS público de <strong>INCIBE-CERT</strong> (<a href="https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades" target="_blank" rel="noopener noreferrer">incibe.es</a>) publica en directo las <strong>10 vulnerabilidades más recientes</strong> catalogadas en España (puntuación CVSS 3.1, tipo CWE y enlace oficial). Para consultar el volumen diario global, usa la pestaña <em>Recién descubiertas (NVD)</em> o el archivo completo de INCIBE.
+            </div>
+            <div class="toolbar">
+                <div class="search-field">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input id="incibeVulnSearch" type="search" placeholder="Buscar CVE, CWE, vector CVSS o producto">
+                </div>
+                <select id="incibeVulnSevSelect" class="select-input" aria-label="Filtrar vulnerabilidades INCIBE por gravedad">
+                    <option value="">Cualquier gravedad</option>
+                    <option value="CRITICAL">Crítica (9.0–10)</option>
+                    <option value="HIGH">Alta (7.0–8.9)</option>
+                    <option value="MODERATE">Moderada (4.0–6.9)</option>
+                    <option value="LOW">Leve (0.1–3.9)</option>
+                    <option value="UNKNOWN">Sin puntuar</option>
+                </select>
+            </div>
+            <div class="list-meta-bar">
+                <span id="incibeVulnCount" class="mono-meta"></span>
+                <span class="hint-text">Haz clic en cualquier CVE para desplegar el vector CVSS y referencias oficiales</span>
+            </div>
+            <div class="dossier">
+                <div class="dossier-head cve-head" aria-hidden="true">
+                    <span>Gravedad</span>
+                    <span>Identificador CVE</span>
+                    <span>Publicado</span>
+                    <span>CVSS 3.1</span>
+                    <span>Tipo / CWE</span>
+                    <span>Enlace</span>
+                </div>
+                <div id="incibeVulnList" class="dossier-body"></div>
+            </div>
+            <div class="pager">
+                <button id="incibeVulnPrevBtn" class="btn btn-outline">Anterior</button>
+                <span id="incibeVulnPageInfo" class="mono-meta"></span>
+                <button id="incibeVulnNextBtn" class="btn btn-outline">Siguiente</button>
+            </div>
+        </div>
+
+        <!-- CISA KEV COMPLETO -->
+        <div id="ctab-kev" class="tab-panel">
+            <div class="toolbar">
+                <div class="search-field">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input id="kevSearch" type="search" placeholder="Filtrar CVE, fabricante o producto">
+                </div>
+                <label class="toggle-check">
+                    <input id="kevNoPatchOnly" type="checkbox">
+                    <span>Solo mitigación / sin parche definitivo</span>
+                </label>
+                <label class="toggle-check">
+                    <input id="kevRwOnly" type="checkbox">
+                    <span>Usadas en ransomware</span>
+                </label>
+                <label class="toggle-check">
+                    <input id="kevHighEpssOnly" type="checkbox">
+                    <span>EPSS ≥ 50%</span>
+                </label>
+            </div>
+            <div class="list-meta-bar">
+                <span id="kevCount" class="mono-meta"></span>
+                <span class="hint-text">Catálogo completo CISA KEV con probabilidad de explotación EPSS a 30 días</span>
+            </div>
+            <div class="table-frame">
+                <table id="kevTable" class="data-table">
+                    <thead><tr><th>Añadido</th><th>CVE</th><th>Fabricante / Producto</th><th>EPSS 30d</th><th>Estado de parche</th><th>Ransomware</th><th>Resumen</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="pager">
+                <button id="kevPrevBtn" class="btn btn-outline">Anterior</button>
+                <span id="kevPageInfo" class="mono-meta"></span>
+                <button id="kevNextBtn" class="btn btn-outline">Siguiente</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISTA 5: INFORMES Y EXPORTACIÓN -->
+    <section id="view-exports" class="view">
+        <div class="export-list surface">
+            <div class="export-row">
+                <div>
+                    <h3>Paquete STIX 2.1 (JSON)</h3>
+                    <p>Estándar abierto de inteligencia de amenazas que enlaza grupos de ransomware, organizaciones afectadas, CVEs activos y brechas.</p>
+                </div>
+                <a class="btn btn-primary" href="/api/export/stix" download>Descargar STIX 2.1</a>
+            </div>
+            <div class="export-row">
+                <div>
+                    <h3>Catálogo de brechas (CSV)</h3>
+                    <p>Tabla en español con gravedad, puntuación, obligación de cambio de clave, categorías expuestas y enlaces de seguridad.</p>
+                </div>
+                <a class="btn btn-outline" href="/api/export/csv?dataset=breaches" download>Descargar CSV</a>
+            </div>
+            <div class="export-row">
+                <div>
+                    <h3>Incidentes de ransomware (CSV)</h3>
+                    <p>Descarga los registros del mes en curso (global) o el histórico completo de organizaciones en España.</p>
+                </div>
+                <div class="btn-group">
+                    <a class="btn btn-outline" href="/api/export/csv?dataset=ransomware&scope=global" download>Global</a>
+                    <a class="btn btn-outline" href="/api/export/csv?dataset=ransomware&country=ES" download>España</a>
+                </div>
+            </div>
+            <div class="export-row">
+                <div>
+                    <h3>Vulnerabilidades CISA KEV + EPSS (CSV)</h3>
+                    <p>Catálogo federal completo de fallos activamente explotados con estado de mitigación y probabilidad EPSS.</p>
+                </div>
+                <a class="btn btn-outline" href="/api/export/csv?dataset=kev" download>Descargar CSV</a>
+            </div>
+            <div class="export-row">
+                <div>
+                    <h3>CVEs recién descubiertas — NVD (CSV)</h3>
+                    <p>Listado de vulnerabilidades publicadas en los últimos 7 días con puntuación CVSS y estado de parche.</p>
+                </div>
+                <a class="btn btn-outline" href="/api/export/csv?dataset=cves" download>Descargar CSV</a>
+            </div>
+            <div class="export-row">
+                <div>
+                    <h3>Vulnerabilidades INCIBE-CERT España (CSV)</h3>
+                    <p>Registro oficial publicado por INCIBE-CERT con identificador CVE, gravedad CVSS 3.1, tipo CWE, vector y enlace a la ficha.</p>
+                </div>
+                <a class="btn btn-outline" href="/api/export/csv?dataset=incibe-vulns" download>Descargar CSV</a>
+            </div>
+            <div class="export-row">
+                <div>
+                    <h3>Phishing activo desarmado — OpenPhish (CSV)</h3>
+                    <p>URLs desarmadas (<code>hxxps://</code> y <code>[.]</code>), marca suplantada y país inferido.</p>
+                </div>
+                <a class="btn btn-outline" href="/api/export/csv?dataset=phishing" download>Descargar CSV</a>
+            </div>
+        </div>
+
+        <div class="surface" style="margin-top:20px;">
+            <h2 class="section-heading">Estado de las fuentes y caché local</h2>
+            <p class="section-lead">Todos los datos provienen de registros públicos. Esta herramienta no almacena ni consulta información personal filtrada.</p>
+            <div id="cacheStatusList" class="cache-list"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <span>Vigía · Fuentes públicas: HIBP, Ransomware.live, OpenPhish, Feodo Tracker, NVD, CISA KEV, FIRST EPSS e INCIBE-CERT.</span>
+        <span class="mono-meta">Ejecución local · 127.0.0.1</span>
+    </footer>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
